@@ -43,6 +43,7 @@ speed attachment)
  * what happens if passive PoE input is plugged into secondary ethernet port (that normally does passthrough)?
    * what happens in this situation if pass through is enabled
 
+ * what about having an SGMII header instead of magnetics and the pin-header for two copper ports?
 
 Wifi:
  * Where is the calibration data stored (one per phy needed) ?
@@ -66,7 +67,7 @@ AR9558 serial console:
  * Attach serial console while using the device normally. Sometimes, the 
 device does not boot with the serial connected or an led might never go off or 
 ...
-
+ -> tested, works.
 
 
 passive PoE:
