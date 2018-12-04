@@ -42,6 +42,7 @@ All 3 antennas measure between -51 to -52.
 
 ### Receiving with LibreRouter phase2 (SN 003)
 
+Rx into SMA (not to the UFL connector).
 Using openwrt default config:
 
 \# ifconfig wlan0 down \# ifconfig wlan1 down \# ifconfig wlan2 down
