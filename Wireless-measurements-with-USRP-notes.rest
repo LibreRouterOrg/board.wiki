@@ -82,8 +82,7 @@ Tx with USRP using slider to control the TX gain. Movin the gain until losing so
 TP-Link AC1750
 --------------
 
-CH 48 ][ Elapsed: 1 min ][ 2018-11-22 17:49                                         
-                                                                                                                                                                            
+ CH 48 ][ Elapsed: 1 min ][ 2018-11-22 17:49                                                                                                                                                                                                                     
  BSSID              PWR RXQ  Beacons    #Data, #/s  CH  MB   ENC  CIPHER AUTH ESSID
                                                                                                                                                                             
  50:C7:BF:F9:1D:BF  -85   0    15221        0    0  48  54e  WPA2 CCMP   PSK  calle13enel115
