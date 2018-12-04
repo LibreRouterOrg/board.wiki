@@ -10,9 +10,8 @@
         with 20dB attenuator and RP-SMA to SMA adapter.
       - RX USRP config: gain 0dB, freq 5240e6 (channel 48)
 
-Output file: beacon\_5240MHz\_25Msps\_c64.iq (the packet was cut from a
-file of 2 seconds using numpy and pylab)
-\[Beacon\_IQ\](files/beacon\_5240MHz\_25Msps\_c64.iq.zip "Beacon\_IQ")
+Output file: [Beacon_5240MHz_25Msps_c64.iq.7z](files/beacon_5240MHz_25Msps_c64.iq.7z "Beacon_5240MHz_25Msps_c64.iq.7z") (the packet was cut from a file of 2 seconds using numpy and pylab)
+
 
 ## Send packet with USRP
 
