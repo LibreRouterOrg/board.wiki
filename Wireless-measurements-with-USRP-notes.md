@@ -100,8 +100,9 @@ Same beacon packet but tx at 2412MHz.
 
 All measurments channel with 20MHz, AP mode (measuring only beacons)
 
-### 5.8GHz
+## TP-Link AC1750
 
+### 5.8GHz
 
 HW config:
   * Tx equipment: TP-Link AC1750 V4 (US),  openwrt, txpower 23.00 dBm and 10dBm
