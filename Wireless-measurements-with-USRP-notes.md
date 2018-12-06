@@ -91,3 +91,162 @@ Same beacon packet but tx at 2412MHz.
   - TP-Link AC1750, gain 20+-1dB airodump reports -85 +-2
   - LibreRouter: gain 19dB+-2 dB, airodump reports -86dB+-2 in both
     antennas.
+
+
+***
+
+
+# Measure Tx power with USRP
+
+All measurments channel with 20MHz, AP mode (measuring only beacons)
+
+### 5.8GHz
+
+
+HW config:
+  * Tx equipment: TP-Link AC1750 V4 (US),  openwrt, txpower 23.00 dBm and 10dBm
+  * RX equipment: USRP B210
+  * B210 connected directly to antenna input/output using SMA cable with 20dB attenuator and RP-SMA to SMA adapter.
+  * RX USRP config: gain 0dB, freq 5240e6 (channel 48)
+
+AC1750 configured with 10dBm Tx power and with maximum value of 23dBm:
+
+```
+import pylab;import numpy as np
+s10dBm = np.fromfile("/tmp/foo10dBm.iq", dtype=np.complex64)
+s23dBm = np.fromfile("/tmp/foo23dBm.iq", dtype=np.complex64)
+
+# low pass averaging filter
+s10dBm_abs_filt = scipy.signal.lfilter(np.ones(100)/100, [1], np.abs(s10dBm))
+s23dBm_abs_filt = scipy.signal.lfilter(np.ones(100)/100, [1], np.abs(s23dBm))
+
+# to power
+s10dBm_pow = s10dBm_abs_filt**2
+s23dBm_pow = s23dBm_abs_filt**2
+
+s10dBm_packet_power = max(10*np.log10(s10dBm_pow))
+s23dBm_packet_power = max(10*np.log10(s23dBm_pow))
+
+In [102]: s10dBm_packet_power
+Out[102]: -35.480660674158344
+
+In [103]: s23dBm_packet_power
+Out[103]: -21.831679644312317
+
+In [104]: s23dBm_packet_power - s10dBm_packet_power
+Out[104]: 13.65
+
+def get_power_dB(iq_filename):
+    import scipy.signal
+    import numpy as np
+    s = np.fromfile(iq_filename, dtype=np.complex64)
+    s_abs_filt = scipy.signal.lfilter(np.ones(100)/100, [1], np.abs(s))
+    return max(10*np.log10(s_abs_filt**2))
+```
+
+### 2.4GHz
+
+HW config:
+  * Tx equipment: TP-Link AC1750 V4 (US),  openwrt, txpower 24.00 dBm
+  * RX equipment: USRP B210
+  * B210 connected directly to antenna input/output using SMA cable with 20dB attenuator and RP-SMA to SMA adapter.
+  * RX USRP config: gain 0dB, freq 2412e6 (channel 1)
+
+```
+In [107]: s24G_24dBm = np.fromfile("/tmp/foo.iq", dtype=np.complex64)
+
+In [112]: s24G_24dBm_abs_filt = scipy.signal.lfilter(np.ones(100)/100, [1], np.abs(s24G_24dBm))
+
+In [116]: s24G_24dBm_pow = s24G_24dBm_abs_filt**2
+
+In [117]: s24G_24dBm_packet_power = max(10*np.log10(s24G_24dBm_pow))
+
+In [118]: s24G_24dBm_packet_power
+Out[118]: -15.600464684115583
+```
+
+
+## LibreRouter phase2
+
+
+* LR mPCI phase2: AP mode
+  * RX equipment: USRP B210
+  * B210 connected directly to antenna input/output using SMA cable with 20dB attenuator and RP-SMA to SMA adapter.
+  * RX USRP config: gain 0dB
+
+```
+    root@OpenWrt:/# iw dev
+    phy#2
+            Interface wlan2
+                    ifindex 29
+                    wdev 0x200000007
+                    addr 00:02:03:04:05:06
+                    ssid OpenWrt58_2
+                    type AP
+                    channel 48 (5240 MHz), width: 20 MHz, center1: 5240 MHz
+                    txpower 23.00 dBm
+    phy#1
+            Interface wlan1
+                    ifindex 28
+                    wdev 0x100000007
+                    addr 00:02:03:04:05:06
+                    ssid OpenWrt58_1
+                    type AP
+                    channel 36 (5180 MHz), width: 20 MHz, center1: 5180 MHz
+                    txpower 23.00 dBm
+    phy#0
+            Interface wlan0
+                    ifindex 27
+                    wdev 0x7
+                    addr 00:03:7f:00:01:db
+                    ssid OpenWrt24
+                    type AP
+                    channel 11 (2462 MHz), width: 20 MHz, center1: 2462 MHz
+                    txpower 26.00 dBm
+```
+
+### 5.8GHz
+PHY1 ANT-0
+
+```
+In [29]: get_power_dB("/tmp/lr_phy1_ant0.iq")
+Out[29]: -14.776969585143982
+```
+
+PHY1 ANT-1
+```
+In [30]: get_power_dB("/tmp/lr_phy1_ant1.iq")
+Out[30]: -14.640995016503147
+```
+
+PHY2 ANT-0 @ 5248MHz
+
+```
+In [30]: get_power_dB("/tmp/lr_phy2_ant0.iq")
+-16.84399427194689
+```
+
+PHY2 ANT-1 @ 5248MHz
+
+```
+In [30]: get_power_dB("/tmp/lr_phy2_ant1.iq")
+-16.24412426147313
+```
+
+### 2.4GHz
+
+txpower 26dBm
+channel 11, 2462MHz
+
+ANT-0
+
+```
+In [35 get_power_dB("/tmp/lr_phy0_ant0.iq")
+Out[35] -11.335171607525222
+```
+
+ANT-1
+```
+In [36]: get_power_dB("/tmp/lr_phy0_ant1.iq")
+Out[35]: -11.018415015427049
+```
