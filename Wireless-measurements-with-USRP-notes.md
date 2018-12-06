@@ -98,6 +98,7 @@ Same beacon packet but tx at 2412MHz.
 
 # Measure Tx power with USRP
 
+As testing equipment USRP is not calibrated so a relative measurment is performed!
 All measurments channel with 20MHz, AP mode (measuring only beacons)
 
 ## TP-Link AC1750
@@ -251,3 +252,15 @@ ANT-1
 In [36]: get_power_dB("/tmp/lr_phy0_ant1.iq")
 Out[35]: -11.018415015427049
 ```
+
+
+## Conclusions
+
+* LibreRouter 2.4GHz radio has 3dB+-1dB more per antenna than TP-Link AC1750. AC1750 has tx 3 antennas and
+LR has tx 2 antennas so radiated power is almost the same.
+* LibreRouter 5.8GHz radio has 5dB+-1dB more per chain than the TP-Link (also 2 antennas vs 3 antennas).
+
+This [lab report](https://fccid.io/TE7C7V4/RF-Exposure-Info/1607FS15-01-C95-1-MPE-16-0564-3184921) of the TP-Link AC1750 states that 5.8GHz radio has 19dBm+-1dB per antenna and the 2.4GHz has 16+-3dB (depends on the channel) per antenna.
+Using this report as reference:
+* LR 2.4GHz tx power is 19dBm+-3dBm at each antenna port
+* LR 5.8GHz tx power is 24dBm+-1dBm at each antenna port
