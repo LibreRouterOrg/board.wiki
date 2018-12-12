@@ -35,7 +35,7 @@ Using  Programmable DC Electronic Load and using both pairs to PoE Passthrough  
 
 Some notes:
 
-* Other temperatures: Full Tx radio (at txpower=23dBm) 57°C at heatsink, radio 2 IDLE at 40°C, CPU 49°, ambient temp 26°C  
+* Other temperatures: Full Tx radio (at txpower=23dBm) 57°C at mPCI heatsink, radio 2 IDLE at 40°C, CPU 49°, ambient temp 26°C  
 * verified that there is no voltage without PoEPT activation
 
 PoE pins:
