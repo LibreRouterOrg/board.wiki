@@ -1,6 +1,12 @@
 
-LibreRouter phase 2 (MegaBoard 1.1, Core board 0.2)
+LibreRouter phase 2 (MegaBoard 1.1, Core board 0.2) with the following modifications:
 
+
+* solded R1 of 82ohm (R2 no load)
+* solded R4 of 82ohm with 10nF in series to gnd
+* solded R5 of 82ohm with 10nF in series to gnd
+* changed R32 with 71kohm
+* removed D1 (SMBJ24CA)
 
 ## With dragino 2 wires PoE
 
