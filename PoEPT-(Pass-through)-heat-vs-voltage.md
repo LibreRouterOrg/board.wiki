@@ -1,4 +1,3 @@
-# PoEPT (Pass-through) heat vs power measurments
 
 LibreRouter phase 2 (MegaBoard 1.1, Core board 0.2)
 
