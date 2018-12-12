@@ -54,3 +54,4 @@ PoE pins:
 * PoE may be safe at 32V when operating from only two wires
 * PoE Passthrough is safe only when operating from four wires and >= 24V (note that 24V must be present at the input of the LibreRouter, voltage drop in the cable should be measured)
 * Do not use PoE passthrough with less than 24V
+* If you really need power from 12V (batteries, solar power, etc) use the input power and not PoE
