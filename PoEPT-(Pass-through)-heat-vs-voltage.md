@@ -1,5 +1,5 @@
 
-LibreRouter phase 2 (MegaBoard 1.1, Core board 0.2) with the following modifications:
+LibreRouter phase 2 prototype (MegaBoard 1.1, Core board 0.2) with the following modifications:
 
 
 * solded R1 of 82ohm (R2 no load)
