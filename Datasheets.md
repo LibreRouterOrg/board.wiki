@@ -1,11 +1,13 @@
 
 # LibreRouter V1 Datasheet
 
-[LibreRouter V1 Specifications v7.2.pdf](files/LibreRouter_Specifications_v7.2.pdf "LibreRouter V1 Specifications v7.2 PDF")
+[LibreRouter V1 Specifications v7.3.pdf](files/LibreRouter_Specifications_v7.3.pdf "LibreRouter V1 Specifications v7.3 PDF")
 
 ## Changelog
 
-
+### v7.3
+* Added Brand and model
+* Added footer
 ### v7.2
 * Added PoE power pins
 ### v7.1
