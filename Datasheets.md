@@ -1,10 +1,13 @@
 
 # LibreRouter V1 Datasheet
 
-[LibreRouter V1 Specifications v7.3.pdf](files/LibreRouter_Specifications_v7.3.pdf "LibreRouter V1 Specifications v7.3 PDF")
+[LibreRouter V1 Specifications v7.4.pdf](files/LibreRouter_Specifications_v7.4.pdf "LibreRouter V1 Specifications v7.4 PDF")
 
 ## Changelog
 
+### v7.4
+* Simplified radio measurements
+* Fixed RF max output power (when disabling regdomain limits)
 ### v7.3
 * Added Brand and model
 * Added footer
