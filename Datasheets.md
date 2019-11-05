@@ -1,7 +1,7 @@
 
-# LibreRouter V1 Datasheet
+# LibreRouter LR1 Datasheet
 
-[LibreRouter V1 Specifications v7.4.pdf](files/LibreRouter_Specifications_v7.4.pdf "LibreRouter V1 Specifications v7.4 PDF")
+[LibreRouter LR1 Specifications v7.4.pdf](files/LibreRouter_Specifications_v7.4.pdf "LibreRouter LR1 Specifications v7.4 PDF")
 
 ## Changelog
 
