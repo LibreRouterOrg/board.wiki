@@ -2,6 +2,7 @@ Here are some documents that can help to perform the process of type proval in e
 
 # Documents
 
+* [Datasheet](Datasheets "Datasheet")
 * [LibreRouter LR1 Argentina INTI measurements](files/homologacion_argentina_measurement_results.zip "LibreRouter LR1 INTI RF homologation measurement results (Spanish)")
 * [General block diagram ES](files/general_block_diagram_spanish.svg "General Block Diagram (Spanish)")
 * [Documents and pictures](files/archivo_homologacion.zip "General description, pictures, block diagram (Spanish)")
